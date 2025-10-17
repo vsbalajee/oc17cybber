@@ -1,0 +1,27 @@
+{
+  "name": "kag-tiles-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "lint": "eslint . --ext .ts,.tsx",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "axios": "^1.4.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.21",
+    "@types/react-dom": "^18.2.7",
+    "typescript": "^5.2.2",
+    "vite": "^5.1.3",
+    "@vitejs/plugin-react": "^4.0.5",
+    "vitest": "^1.5.4",
+    "eslint": "^8.46.0",
+    "esbuild": "^0.19.5"
+  }
+}

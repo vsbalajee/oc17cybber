@@ -1,0 +1,182 @@
+BRD — CYBER SECURITY WEBSITE (PROFESSIONAL, v2)
+Aligned with gen_ins (universal) and project_bundle.json (authoritative)
+
+Header Metadata
+• Project Type: Website (Cyber Security Portal)
+• Platform Frontend: (from project_bundle.json.frontend)
+• Platform Backend/UI: (from project_bundle.json.backend)
+• DB Engine: (from project_bundle.json.db_engine)
+• Schema Name: derived from company/category (lower_snake_case, ≤63 chars)
+• Language UI: en (keep all UI copy in English for v1)
+• Feature Toggles (ON by default unless disabled in bundle): contact_forms, vuln_disclosure, incident_intake, resources, blog, i18n (en only v1), analytics
+• Environments: (from bundle) dev, staging, prod
+• Domain: (from bundle)  • Contact Email: (from bundle)
+• Social Links: (from bundle)
+• Assets: (from bundle) Logo (SVG + 512px PNG), brand colors
+
+## Python Orchestrator Context
+This BRD serves as input to an AI-driven Python orchestrator that generates code in 7 stages:
+foundation → core → features → security → quality → validation → delivery.
+
+The orchestrator reads: (1) gen_ins.txt (universal rules), (2) BRD.txt (this file - business logic), (3) project_bundle.json (tech stack & branding - authoritative).
+
+All generated code must be production-ready, deterministic, and testable with ≥70% coverage.
+
+Business Context & Goals
+We are a cybersecurity services firm (penetration testing, cloud security, training). We need a fast, trustworthy website to generate qualified leads, publish advisories, and handle coordinated vulnerability disclosure (CVD). Success by 12 weeks: 200 qualified leads, ≥5 enterprise inquiries/week, Lighthouse Mobile ≥95.
+
+**Note:** If any conflict exists between this BRD and project_bundle.json, the bundle takes precedence for tech stack, branding, and feature toggles. This BRD defines business logic and requirements only.
+
+Audience
+• CISOs / Engineering leaders — want credibility, case studies, easy contact.
+• Security researchers — need a clear Vulnerability Disclosure policy and submission path.
+• Practitioners / developers — want practical content, advisories, training info.
+
+Use Cases & Flows
+• Lead capture: Home/Services → Contact/Quote → Thank-you → Email acknowledgement.
+• Vulnerability disclosure: Read policy → Submit report (non-PII) → Receipt with triage SLA.
+• Incident intake (basic): High-level incident report form → Acknowledgement → Manual follow-up.
+• Training: View courses → Register interest → Email confirmation.
+• Resources: Read blog/advisories → Search/filter → Share.
+
+Information Architecture
+Sitemap: Home, Services, Industries, Case Studies, Training, Resources (Blog, Advisories, Whitepapers), Vulnerability Disclosure, Incident Intake, About, Contact, Admin.
+Page purposes:
+• Vulnerability Disclosure: policy, scope, safe-harbor statement, form, PGP key link.
+• Incident Intake: short form (no secrets/credentials), clear disclaimer and SLA.
+• Resources: filters by topic (AppSec, Cloud, DFIR), tags, and date.
+
+Features
+MUST
+• Static pages (Home, Services, About), Contact/Quote forms (server-side handlers).
+• Vulnerability Disclosure policy page + submission form with file upload (PDF/ZIP up to 10MB).
+• Incident Intake minimal form (no secrets), explicit disclaimer; email acknowledgement.
+• Resources: blog + advisories; search and tag filters.
+• SEO basics + JSON-LD (Organization, WebSite, BlogPosting/Article, BreadcrumbList).
+• Email acknowledgement for all forms (no sensitive data in emails).
+NICE
+• Training landing pages with calendar, registration intents.
+• Resource downloads (gated lead form) and whitepaper library.
+• Dark mode and code-block syntax highlighting.
+
+Data Model (Entities)
+• Users: id UUID PK; email unique; name; role {admin,editor,viewer}; password_hash (if needed); created_at.
+• Leads: id UUID PK; name; company; email; phone (nullable); message; source {contact,quote,training,resource}; consent bool; created_at.
+• VulnReports: id UUID PK; reporter_name (nullable); reporter_email; summary; product_affected; severity_guess {low,medium,high,critical}; attachment_url (nullable); status {new,triage,duplicated,informative,accepted,remediated,closed}; created_at.
+• Incidents: id UUID PK; org_name; contact_email; short_description; category {ransomware,compromise,phishing,other}; created_at.
+• Posts: id UUID PK; type {blog,advisory,whitepaper}; slug unique; title; body_md; tags text[]; published_at; author; hero_url (nullable).
+• Pages: id UUID PK; slug unique; title; body_md; updated_at.
+Indexes: unique on slugs; btree on (created_at, type); partial index on open vuln reports. Naming: plural snake_case; created_at timestamptz default now().
+
+Security & Compliance
+• CSP, HSTS, secure cookies; strict CORS; parameterized queries; no secrets in client code.
+• Roles & permissions: Admin (full), Editor (content), Viewer (read-only).
+• Vulnerability Disclosure: safe-harbor statement; PGP public key link; avoid asking for credentials/keys.
+• File uploads: size/type limits; rename; store via object storage/signed URLs; never execute uploads.
+• GDPR: consent checkbox for lead forms; clear privacy page; easy opt-out.
+• Basic audit log: id + timestamp + IP hash + user-agent for form submissions.
+
+SEO / AEO / MOBILE OPTIMIZATION
+• **Mobile-First Responsive Design (Mandatory)**:
+  * Breakpoints: Mobile (320-767px), Tablet (768-1023px), Desktop (1024px+)
+  * Touch targets ≥ 44x44px; fluid typography (clamp, rem units)
+  * Responsive images (srcset, picture element); lazy loading below fold
+  * WCAG 2.2 AA accessibility: semantic HTML, proper headings, alt text, keyboard navigation
+
+• **SEO Requirements (All Web Projects)**:
+  * Meta tags: unique titles (50-60 chars), descriptions (150-160 chars), viewport, canonical
+  * Open Graph tags: og:title, og:description, og:image (1200x630px), og:url, og:type, og:site_name
+  * Twitter Cards: twitter:card, twitter:title, twitter:description, twitter:image
+  * JSON-LD structured data: Organization, WebSite, BlogPosting/Article, BreadcrumbList; sameAs for social links
+  * Technical: sitemap.xml, robots.txt, semantic HTML (nav, article, section), descriptive URLs (kebab-case)
+  * Page load speed < 2s on 3G; minified CSS/JS/HTML in production
+  * All images MUST have descriptive alt text
+
+• **Stack-Specific SEO**:
+  * Next.js: ✅ Excellent (SSR/SSG native, metadata export, automatic optimization)
+  * React Vite: ⚠️ Requires plugins (vite-plugin-ssr or vite-plugin-prerender + React Helmet)
+  * HTML/JS: ✅ Excellent (static HTML, fully crawlable)
+  * Streamlit: ⚠️ Limited (internal tools only, not for public SEO-critical sites)
+
+• Target keywords: "penetration testing services", "cloud security audit", "vulnerability disclosure policy".
+
+Analytics & KPIs
+• Lead form conversions; blog/advisory unique views; whitepaper downloads; training registrations; inquiry → qualified rate.
+
+Non-Functional Requirements
+• Lighthouse Mobile ≥95; responsive images; code-splitting; lazy loading.
+• WCAG 2.2 AA basics; keyboard navigation; visible focus states; skip links.
+• TTFB stable under 300ms for static pages (CDN-friendly). Rate-limit form posts; basic bot detection (honeypot/turnstile).
+
+Admin & Content Operations
+• Admin dashboard (phase-2 optional for MVP): CRUD Posts/Pages; moderation for VulnReports/Incidents/Leads.
+• For MVP, content via authored markdown files + serverless form handlers; admin may be replaced with seed + docs.
+• Media upload for hero images and resources with alt text (if implemented).
+
+Environment & Configuration
+• .env (server-side only): DB URL, SMTP creds, SITE_URL, LOG_LEVEL; never commit secrets.
+• PGP public key (path or blob) for disclosure page; MAIL_FROM; RATE_LIMIT settings.
+• Brand assets (logo/colors) → favicons + manifest.webmanifest in Stage 1.
+
+Test Plan
+• Unit Tests (pytest): form validators, email formatter, markdown renderer, database models, API endpoints.
+• Integration Tests: (1) submit disclosure with attachment → acknowledgement sent; (2) incident intake end-to-end; (3) sitemap/robots present; (4) search and tag filters work; (5) AI code generation pipeline; (6) stage-to-stage data flow.
+• Smoke Tests: pages render 200; GET /health returns OK; database migrations apply cleanly.
+• Performance Tests: Lighthouse config present; run for Home/Resources (manual or scripted in quality stage).
+• **Coverage Target: ≥70%** across all generated code (enforced in quality stage).
+• Test organization: `/tests/unit`, `/tests/integration`, `/tests/e2e` with pytest framework.
+
+Seed Data Volumes (Mock Data)
+• Users 5–10 (admins ≥2), Posts 10–20, Leads 10–20, VulnReports 5–10 (sanitized examples), Incidents 3–5. Seeds must be idempotent (stable slugs/UUIDs).
+
+Deliverables Summary
+• Manifest + file batches; SQL migrations + idempotent seeds; tests; docs (README + content model); Docker (web) or serverless adapters; per‑stage /dist zips.
+• Foundation stage produces brand.css, favicon set, and manifest.webmanifest from brand assets.
+• All 7 stages must complete successfully: foundation → core → features → security → quality → validation → delivery.
+
+## Stage-Specific Acceptance Criteria
+
+**Foundation Stage:**
+• Runnable scaffold: `npm run dev` (web) or `streamlit run app.py` (Streamlit) must work.
+• All required directories created: src/, public/, logs/, assets/, dist/, migrations/.
+• Environment templates (.env.example) present with all required variables.
+• Package files (package.json or requirements.txt) with correct dependencies.
+
+**Core Stage:**
+• Database connection established and tested.
+• Routing/navigation functional for all primary pages.
+• State management initialized (if applicable).
+• API endpoints defined (if backend present).
+
+**Features Stage:**
+• All MUST features from Features section implemented.
+• Forms functional with validation.
+• File uploads working with size/type restrictions.
+• Search and filter functionality operational.
+
+**Security Stage:**
+• Authentication implemented (if required by feature toggles).
+• All security requirements from Security & Compliance section enforced.
+• Input validation on all user-facing forms.
+• Environment variables loaded securely (never committed).
+
+**Quality Stage:**
+• Test suite passing with ≥70% coverage.
+• Linting configured and passing (ESLint/Prettier for JS, Black/Pylint for Python).
+• No critical errors in logs.
+• Performance benchmarks met (TTFB < 300ms for static pages).
+
+**Validation Stage:**
+• npm/pip validation passes (no dependency conflicts).
+• Build succeeds without errors (`npm run build` or equivalent).
+• All imports resolve correctly.
+• Production bundle size optimized and within limits.
+• Environment variables validated (.env.example complete).
+• Smoke tests passing (health checks, basic routing).
+
+**Delivery Stage:**
+• Build script produces deployable artifacts in /dist.
+• Deployment configuration files present for selected hosting.
+• Docker files functional (if Docker hosting selected).
+• README with setup and deployment instructions.
+• Final project ZIP contains all necessary files for deployment.

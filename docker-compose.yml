@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: kag_tiles_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d:ro
+    ports:
+      - 5432:5432
+
+  backend:
+    build: ./backend
+    env_file:
+      - backend/.env.example
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/kag_tiles_db
+      - PORT=4000
+      - UPLOAD_DIR=/data/uploads
+    volumes:
+      - ./backend/uploads:/data/uploads
+    depends_on:
+      - db
+    ports:
+      - 4000:4000
+
+  frontend:
+    build: ./frontend
+    environment:
+      - VITE_API_URL=http://localhost:4000
+    ports:
+      - 5173:80
+    depends_on:
+      - backend
+
+volumes:
+  db_data:

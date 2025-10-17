@@ -1,0 +1,34 @@
+{
+  "generated_at": "2025-10-17T08:01:44.089688+00:00",
+  "project": "KAG Tiles",
+  "pages": [
+    {
+      "route": "/",
+      "name": "Home",
+      "content": "Welcome to KAG Tiles. We provide exceptional Website services with cutting-edge technology. Our mission is to deliver innovative solutions that exceed expectations. Get started by exploring our services and resources.",
+      "found": true,
+      "file_path": "src\\pages\\Home.tsx"
+    },
+    {
+      "route": "/contact",
+      "name": "Contact",
+      "content": "Get in touch with KAG Tiles. Fill out the form below and our team will respond within 24 hours. We're here to answer your questions and discuss how we can help. Reach out today to start the conversation.",
+      "found": true,
+      "file_path": "src\\pages\\Contact.tsx"
+    },
+    {
+      "route": "/about",
+      "name": "About",
+      "content": "Learn more about KAG Tiles and our journey. We are dedicated to providing top-tier Website solutions. Our experienced team combines expertise with innovation. Discover what sets us apart from the competition.",
+      "found": true,
+      "file_path": "src\\pages\\About.tsx"
+    },
+    {
+      "route": "/admin",
+      "name": "Admin Dashboard",
+      "content": "Manage your KAG Tiles platform from the admin dashboard. Access analytics, user management, and content controls. Monitor system health and performance metrics. Administrative access required for this area.",
+      "found": true,
+      "file_path": "src\\pages\\AdminDashboard.tsx"
+    }
+  ]
+}

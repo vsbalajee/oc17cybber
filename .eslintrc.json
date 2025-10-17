@@ -1,0 +1,13 @@
+{
+  "env": {
+    "node": true,
+    "jest": true,
+    "es2021": true
+  },
+  "extends": ["airbnb-base"],
+  "rules": {
+    "no-underscore-dangle": "off",
+    "no-console": "off",
+    "consistent-return": "off"
+  }
+}

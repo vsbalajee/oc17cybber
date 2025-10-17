@@ -1,0 +1,35 @@
+{
+  "company_name": "KAG Tiles",
+  "tagline": "South India's No.1 Brand",
+  "domain": "www.kagtiles.com",
+  "project_type": "website",
+  "category": "Website",
+  "frontend": "react_vite_ts",
+  "backend": "node_express",
+  "db_engine": "postgres18",
+  "hosting": "netlify",
+  "feature_toggles": [
+    "search",
+    "media"
+  ],
+  "brand": {
+    "logo_path": "D:\\Software\\Test\\assets\\logo.png",
+    "colors": {
+      "primary": null,
+      "secondary": null
+    }
+  },
+  "social_links": {},
+  "non_functional": {
+    "performance": "load < 3s",
+    "a11y": "WCAG AA",
+    "uptime": "99%"
+  },
+  "environments": [
+    "prod"
+  ],
+  "output_dir": "D:\\Software\\Test",
+  "brd_file": "BRD.txt",
+  "precedence": "form",
+  "orchestrator_version": "1.0"
+}

@@ -1,0 +1,69 @@
+{
+  "foundation": {
+    "manifest_done": false,
+    "batches_written": 0,
+    "deps_installed": false,
+    "build_ok": true,
+    "db_migrated": false,
+    "seed_ok": false,
+    "files_created": 32,
+    "generation_method": "ai"
+  },
+  "core": {
+    "manifest_done": false,
+    "batches_written": 0,
+    "deps_installed": false,
+    "build_ok": true,
+    "db_migrated": false,
+    "seed_ok": false,
+    "files_created": 23,
+    "generation_method": "ai"
+  },
+  "features": {
+    "manifest_done": false,
+    "batches_written": 0,
+    "deps_installed": false,
+    "build_ok": true,
+    "db_migrated": false,
+    "seed_ok": false,
+    "files_created": 27,
+    "generation_method": "ai"
+  },
+  "security": {
+    "manifest_done": false,
+    "batches_written": 0,
+    "deps_installed": false,
+    "build_ok": true,
+    "db_migrated": false,
+    "seed_ok": false,
+    "files_created": 10,
+    "generation_method": "ai"
+  },
+  "quality": {
+    "manifest_done": false,
+    "batches_written": 0,
+    "deps_installed": false,
+    "build_ok": true,
+    "db_migrated": false,
+    "seed_ok": false,
+    "files_created": 17,
+    "generation_method": "ai"
+  },
+  "validation": {
+    "manifest_done": false,
+    "batches_written": 0,
+    "deps_installed": false,
+    "build_ok": true,
+    "db_migrated": false,
+    "seed_ok": false,
+    "files_created": 0
+  },
+  "delivery": {
+    "manifest_done": false,
+    "batches_written": 0,
+    "deps_installed": false,
+    "build_ok": false,
+    "db_migrated": false,
+    "seed_ok": false
+  }
+}

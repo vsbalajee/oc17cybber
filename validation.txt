@@ -1,0 +1,29 @@
+Validation checklist and commands:
+
+1) Docker Compose: from project root run:
+   docker compose up --build
+   - Expected: Postgres initializes and runs migrations (check container logs). Backend listens on port 4000. Frontend served at port 5173 (or nginx at 80 when built).
+
+2) Health check:
+   curl http://localhost:4000/health
+   - Expected: {"status":"ok"}
+
+3) Submit contact form (smoke):
+   curl -X POST http://localhost:4000/api/leads -H "Content-Type: application/json" -d '{"name":"Test User","email":"test@example.com","message":"Hello"}'
+   - Expected: JSON with id and created_at
+
+4) Submit vuln report (smoke):
+   curl -X POST http://localhost:4000/api/vuln_reports -F reporter_email=test@example.com -F summary="test" -F attachment=@migrations/002_seeds.sql
+   - Expected: JSON id and created_at
+
+5) Build frontend locally:
+   cd frontend && npm ci && npm run build
+   - Expected: dist/ created
+
+6) Netlify: use netlify.toml in repo root; configure site with build command `cd frontend && npm ci && npm run build` and publish directory `frontend/dist`.
+
+7) Database: migrations/001_schema_and_tables.sql and 002_seeds.sql are idempotent and will be applied on Postgres init when using docker-compose.
+
+8) Logs: backend logs printed to stdout; uploads saved to backend/uploads inside container or local folder when using bind mounts.
+
+If any of the above steps fail, check .env variables (backend/.env.example), Postgres container logs, and ensure ports are not conflicting. For production, replace local Postgres with managed DB and configure DATABASE_URL accordingly.
